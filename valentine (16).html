@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love Akii 💖</title>
+
+<style>
+/* 1. MAIN DESIGN - WHITE BOX & PINK GRADIENT */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(#ffc0cb, #ffe4e1);
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.box {
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    width: 380px;
+    text-align: center;
+    transition: all 0.5s ease;
+}
+
+h1 { color: #ff4d6d; font-size: 26px; margin-bottom: 10px; }
+h2 { color: #ff6f91; font-size: 22px; margin-top: 10px; }
+
+/* 2. BUTTON DESIGN */
+button {
+    padding: 12px 28px;
+    background: linear-gradient(to right, #ff4d6d, #ff758c);
+    border: none;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(255, 77, 109, 0.3);
+    transition: 0.3s;
+    margin-top: 20px;
+}
+
+button:hover { 
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(255, 77, 109, 0.4);
+}
+
+input {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    width: 85%;
+    font-size: 16px;
+    outline: none;
+}
+
+/* 3. HEART ANIMATION FIXED */
+.heart-svg {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 20px;
+    display: block;
+}
+
+.left-heart, .right-heart {
+    transform-origin: center center;
+}
+
+.left-heart {
+    animation: combineLeft 1.5s forwards ease-in-out;
+}
+
+.right-heart {
+    animation: combineRight 1.5s forwards ease-in-out;
+}
+
+@keyframes combineLeft {
+    from { transform: scale(0) rotate(-15deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes combineRight {
+    from { transform: scale(0) rotate(15deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* 4. MESSAGE STYLING */
+.letter-content {
+    text-align: left;
+    line-height: 1.7;
+    color: #444;
+    font-size: 15px;
+    background: #fffafa;
+    padding: 20px;
+    border-radius: 15px;
+    border-left: 5px solid #ff4d6d;
+    margin-top: 15px;
+    animation: fadeIn 1s forwards;
+}
+
+.hidden { display: none; }
+
+.fade-in {
+    animation: fadeIn 1.5s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="content">
+    <h1 id="countdown">3</h1>
+</div>
+
+<script>
+let count = 3;
+const correctDate = "2024-06-18"; // Anniversary date
+const content = document.getElementById("content");
+
+/* COUNTDOWN TIMER */
+const timer = setInterval(() => {
+    count--;
+    const countdownEl = document.getElementById("countdown");
+    if(countdownEl) countdownEl.innerText = count;
+    
+    if (count === 0) {
+        clearInterval(timer);
+        showDateInput();
+    }
+}, 1000);
+
+/* STEP 1: DATE INPUT */
+function showDateInput() {
+    content.innerHTML = `
+        <div class="fade-in">
+            <h1>Hi Love! 💕</h1>
+            <p style="color:#888;">Enter our Anniversary Date</p>
+            <input type="date" id="anniv">
+            <br>
+            <button onclick="checkDate()">Proceed</button>
+            <p id="error" style="color:red; margin-top:10px; font-size:14px;"></p>
+        </div>
+    `;
+}
+
+/* STEP 2: CHECK DATE */
+function checkDate() {
+    const date = document.getElementById("anniv").value;
+    if (date !== correctDate) {
+        document.getElementById("error").innerText = "❌ Incorrect date, try again love 😢";
+        return;
+    }
+    showHeart();
+}
+
+/* STEP 3: HEART ANIMATION & NEXT BUTTON */
+function showHeart() {
+    content.innerHTML = `
+        <svg class="heart-svg" viewBox="0 0 512 512">
+            <path class="left-heart" fill="#ff4d6d" 
+                d="M256,441l-14-13C125,322,32,243,32,152C32,77,91,18,166,18c42,0,83,20,110,51l-20,0L256,441z" />
+            <path class="right-heart" fill="#ff4d6d" 
+                d="M256,441l14-13C387,322,480,243,480,152C480,77,421,18,346,18c-42,0-83,20-110,51l20,0L256,441z" />
+        </svg>
+        <div id="next-step" class="hidden">
+            <h1 style="font-size: 28px;">Hi Love 💖</h1>
+            <h2 style="margin-bottom:10px;">Happy Valentine’s Day 🌹</h2>
+            <p style="color:#777; font-weight:bold;">Since June 18, 2024 💞</p>
+            <button onclick="showFinalMessage()">Read My Message</button>
+        </div>
+    `;
+    
+    setTimeout(() => {
+        document.getElementById("next-step").classList.remove("hidden");
+        document.getElementById("next-step").classList.add("fade-in");
+    }, 1500);
+}
+
+/* STEP 4: FINAL ENGLISH LETTER */
+function showFinalMessage() {
+    content.style.width = "420px";
+    content.innerHTML = `
+        <div class="fade-in">
+            <h1>My Letter for You 💌</h1>
+            <div class="letter-content">
+                <p><strong>Hi Akii,</strong></p>
+                <p>Happy Valentine’s Day! I love you so much, and ever since Day 1, I have never regretted meeting you. You are the person I never want to lose in my life. I always want to be by your side and talk to you every single day.</p>
+                <p>Akii, I am sorry for all the mistakes I've made. I promise to change and become a better person for you. I love you! I will always be here for you; I will never give up on us and I will never leave you.</p>
+                <p>I will be with you as we achieve your dreams and mine. Thank you so much for the love you give me. I love you forever! ❤️</p>
+            </div>
+            <button onclick="showGallery()">View Our Photos</button>
+        </div>
+    `;
+}
+
+/* STEP 5: PHOTO GALLERY */
+function showGallery() {
+    content.style.width = "600px";
+    content.innerHTML = `
+        <h1 class="fade-in">Our Memories 💖</h1>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:15px;">
+            <img src="img/photo1.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo2.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo3.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo4.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo5.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo6.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo7.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo8.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo9.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+            <img src="img/photo10.jpg" style="width:180px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);" />
+        </div>
+        <button onclick="location.reload()" style="margin-top:20px;">Back to Start</button>
+    `;
+}
+</script>
+
+</body>
+</html>
